@@ -8,17 +8,11 @@ use App\Models\Character;
 
 class CharacterController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         return Character::all();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         return Character::create([
@@ -26,17 +20,11 @@ class CharacterController extends Controller
         ]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Request $request)
+    public function show(Character $character)
     {
         return $character;
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Character $character)
     {
         $character->update([
@@ -45,9 +33,6 @@ class CharacterController extends Controller
         return $character;
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Character $character)
     {
         $character->delete();
