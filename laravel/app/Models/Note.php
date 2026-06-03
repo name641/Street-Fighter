@@ -4,12 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Node extends Model
+class Note extends Model
 {
     protected $fillable = [
         'character_id',
         'title',
-        'content'
+        'content',
+        'gif_url'
     ];
 
     public function caharacter(){

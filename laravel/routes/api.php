@@ -13,3 +13,8 @@ Route::apiResource(
     'notes',
     NoteController::class
 );
+
+Route::get(
+    '/characters/{character}/notes',
+    [NoteController::class, 'index']
+);

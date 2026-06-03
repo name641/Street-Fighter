@@ -11,7 +11,7 @@ class NoteController extends Controller
     /**
      * 一覧取得
      */
-    public function index()
+    public function index(Request $request)
     {
         return Note::where(
             'character_id',
@@ -27,7 +27,8 @@ class NoteController extends Controller
         return Note::create([
             'character_id' => $request->character_id,
             'title' => $request->title,
-            'content' => $request->content
+            'content' => $request->content,
+            'gif_url' => $request->gif_url,
         ]);
     }
 
@@ -44,11 +45,12 @@ class NoteController extends Controller
      */
     public function update(Request $request, Note $note)
     {
-        $node->update([
+        $note->update([
             'title' => $request->title,
-            'content' => $request->content
+            'content' => $request->content,
+            'gif_url' => $request->gif_url
         ]);
-        return $node;
+        return $note;
     }
 
     /**

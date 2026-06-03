@@ -1,4 +1,4 @@
-
+import "bootstrap/dist/css/bootstrap.min.css";
 import { useEffect, useState } from "react";
 import { api } from "../service/api";
 import "../styles/board.css";
@@ -41,7 +41,7 @@ function CharacterList() {
                 ST6 Matchup Board
             </h1>
 
-            <div className="d-flex flex-wrap gap-4 justify-content-center">
+            <div className="d-flex flex-wrap gap-5 justify-content-center">
                 {characters.map((character) => (
                     <div
                         key={character.id}
@@ -50,8 +50,8 @@ function CharacterList() {
                             navigate(`/characters/${character.id}`)
                         }
                         style={{
-                            width: "180px",
-                            minHeight: "120px",
+                            width: "300px",
+                            minHeight: "350px",
                             backgroundColor:
                                 colors[
                                 character.id % colors.length
@@ -89,7 +89,16 @@ function CharacterList() {
                                 border: "2px solid #e8e802",
                             }}
                         />
-
+                        {/* <img
+                            src={character.image_url}
+                            alt={character.name}
+                            style={{
+                                width: "100%",
+                                height: "220px",
+                                objectFit: "cover",
+                                borderRadius: "4px",
+                            }}
+                        /> */}
                         <h4 className="text-center">
                             {character.name}
                         </h4>
